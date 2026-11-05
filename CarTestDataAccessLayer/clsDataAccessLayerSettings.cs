@@ -11,7 +11,7 @@ namespace CarTestDataAccessLayer
         
 
 
-         public static string connectionString = "Server=.;Database=DBCar_Rating_Testing01;User Id=sa;Password=123456;TrustServerCertificate=True;";
+         public static string connectionString = "Server=.;Database=DBCar_Rating_Testing01;Trusted_Connection=True;TrustServerCertificate=True;";
 
         
     }
