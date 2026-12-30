@@ -20,6 +20,7 @@ namespace CarTestLogicalLayer
         public string Description { get; set; }
         public DateTime ExpenseDate { get; set; }
         public string CreatedByUserName { get; set; }
+        public int CreatedByUserID { get; set; }
 
 
 
@@ -36,7 +37,7 @@ namespace CarTestLogicalLayer
         }
 
         // مشيد للاستخدام عند التحديث (Update Constructor)
-        public clsDialyExpenses(int expenseID, int categoryID, decimal amount, string description, DateTime expenseDate, string createdByUserName)
+        public clsDialyExpenses(int expenseID, int categoryID, decimal amount, string description, DateTime expenseDate, string createdByUserName, int createdByUserID)
         {
             this.ExpenseID = expenseID;
             this.CategoryID = categoryID;
@@ -44,6 +45,7 @@ namespace CarTestLogicalLayer
             this.Description = description;
             this.ExpenseDate = expenseDate;
             this.CreatedByUserName = createdByUserName;
+            this.CreatedByUserID = createdByUserID;
             _Mode = enMode.Update;
         }
 
@@ -51,14 +53,14 @@ namespace CarTestLogicalLayer
         private bool _AddNewExpense()
         {
             // استدعاء طبقة الـ DAL (سنفترض وجود كلاس clsExpenseData في الـ DAL)
-            this.ExpenseID = clsTestData.AddNewExpense(this.CategoryID, this.Amount, this.Description, this.ExpenseDate, this.CreatedByUserName);
+            this.ExpenseID = clsTestData.AddNewExpense(this.CategoryID, this.Amount, this.Description, this.ExpenseDate, this.CreatedByUserName,this.CreatedByUserID);
             return (this.ExpenseID != -1);
         }
 
         // وظيفة التحديث الخاصة (Private)
         private bool _UpdateExpense()
         {
-            return clsTestData.UpdateExpense(this.ExpenseID, this.CategoryID, this.Amount, this.Description, this.ExpenseDate, this.CreatedByUserName);
+            return clsTestData.UpdateExpense(this.ExpenseID, this.CategoryID, this.Amount, this.Description, this.ExpenseDate, this.CreatedByUserName, this.CreatedByUserID);
         }
 
         // وظيفة الحفظ العامة (Public)
@@ -105,10 +107,10 @@ namespace CarTestLogicalLayer
         public static clsDialyExpenses Find(int expenseID)
         {
             // دالة للبحث عن مصروف معين وإعادته ككائن
-            int catID = -1; decimal amt = 0; string desc = ""; DateTime date = DateTime.Now; string username = "";
+            int catID = -1; decimal amt = 0; string desc = ""; DateTime date = DateTime.Now; string username = "";int userID = -1;
 
-            if (clsTestData.GetExpenseByID(expenseID, ref catID, ref amt, ref desc, ref date, ref username))
-                return new clsDialyExpenses(expenseID, catID, amt, desc, date, username);
+            if (clsTestData.GetExpenseByID(expenseID, ref catID, ref amt, ref desc, ref date, ref username,ref userID))
+                return new clsDialyExpenses(expenseID, catID, amt, desc, date, username, userID);
             else
                 return null;
         }

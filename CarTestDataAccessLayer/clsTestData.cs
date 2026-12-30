@@ -609,22 +609,23 @@ namespace CarTestDataAccessLayer
             return _ExecuteScalar(Query, "AddNewCategory", p);
         }
 
-        public static int AddNewExpense(int CategoryID, decimal Amount, string Description, DateTime ExpenseDate, string CreatedByUserName)
+        public static int AddNewExpense(int CategoryID, decimal Amount, string Description, DateTime ExpenseDate, string CreatedByUserName, int CreatedByUserID)
         {
-            string Query = @"INSERT INTO DailyExpenses (CategoryID, Amount, Description, ExpenseDate, CreatedBy)
-                             VALUES (@CategoryID, @Amount, @Description, @ExpenseDate, @CreatedBy);
+            string Query = @"INSERT INTO DailyExpenses (CategoryID, Amount, Description, ExpenseDate, CreatedBy,UserID)
+                             VALUES (@CategoryID, @Amount, @Description, @ExpenseDate, @CreatedBy, @UserID);
                              SELECT SCOPE_IDENTITY();";
             SqlParameter[] p = {
             new SqlParameter("@CategoryID", CategoryID),
             new SqlParameter("@Amount", Amount),
             new SqlParameter("@Description", Description),
             new SqlParameter("@ExpenseDate", ExpenseDate),
-            new SqlParameter("@CreatedBy", CreatedByUserName)
+            new SqlParameter("@CreatedBy", CreatedByUserName),
+            new SqlParameter("@UserID", CreatedByUserID)
            };
             return _ExecuteScalar(Query, "AddNewExpense", p);
         }
 
-        public static bool UpdateExpense(int ExpenseID, int CategoryID, decimal Amount, string Description, DateTime ExpenseDate, string CreatedByUserName)
+        public static bool UpdateExpense(int ExpenseID, int CategoryID, decimal Amount, string Description, DateTime ExpenseDate, string CreatedByUserName, int CreatedByUserID)
         {
             // استعلام التعديل لجدول المصاريف اليومية
             string Query = @"UPDATE DailyExpenses
@@ -632,7 +633,8 @@ namespace CarTestDataAccessLayer
                          Amount = @Amount,
                          Description = @Description,
                          ExpenseDate = @ExpenseDate,
-                         CreatedBy = @CreatedBy
+                         CreatedBy = @CreatedBy,
+                         UserID = @UserID
                      WHERE ExpenseID = @ExpenseID;";
 
             // تعريف الباراميترز بنفس نمط مشروعك
@@ -642,7 +644,8 @@ namespace CarTestDataAccessLayer
              new SqlParameter("@Amount", Amount),
              new SqlParameter("@Description", (object)Description ?? DBNull.Value),
              new SqlParameter("@ExpenseDate", ExpenseDate),
-            new SqlParameter("@CreatedBy", CreatedByUserName)
+            new SqlParameter("@CreatedBy", CreatedByUserName),
+            new SqlParameter("@UserID", CreatedByUserID)
             };
 
             // استدعاء دالة التنفيذ الموحدة الموجودة في مشروعك
@@ -705,7 +708,7 @@ namespace CarTestDataAccessLayer
         }
 
         public static bool GetExpenseByID(int ExpenseID, ref int CategoryID, ref decimal Amount,
-                                  ref string Description, ref DateTime ExpenseDate, ref string CreatedByUserName)
+                                  ref string Description, ref DateTime ExpenseDate, ref string CreatedByUserName, ref int CreatedByUserID)
         {
             bool isFound = false;
 
@@ -730,6 +733,7 @@ namespace CarTestDataAccessLayer
                 Description = row["Description"] != DBNull.Value ? (string)row["Description"] : "";
                 ExpenseDate = (DateTime)row["ExpenseDate"];
                 CreatedByUserName = row["CreatedBy"] != DBNull.Value ? (string)row["CreatedBy"] : "";
+                CreatedByUserID = row["UserID"] != DBNull.Value ? (int)row["UserID"] : -1;
             }
 
             return isFound;

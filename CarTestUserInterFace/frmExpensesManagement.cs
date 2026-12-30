@@ -132,6 +132,7 @@ namespace CarTestUserInterFace
             _Expense.Description = txtDiscription.Text.Trim();
             _Expense.ExpenseDate = DateTime.Now;
             _Expense.CreatedByUserName = CurrentUser.UserName;
+            _Expense.CreatedByUserID = CurrentUser.UserID;
 
             if (_Expense.Save())
             {
