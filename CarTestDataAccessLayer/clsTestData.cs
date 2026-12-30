@@ -230,11 +230,11 @@ namespace CarTestDataAccessLayer
         public static void AddAuditLog(clsSharedAuditLog log)
         {
             string query = @"INSERT INTO AuditLog 
-    (TableName, RecordID, FieldName, OldValue, 
-     NewValue, ActionType, ChangedByUserID, ChangedDate, EntryType)
-    VALUES 
-    (@TableName, @RecordID, @FieldName, @OldValue,
-     @NewValue, @ActionType, @ChangedByUserID, @ChangedDate, @EntryType)";
+                            (TableName, RecordID, FieldName, OldValue, 
+                            NewValue, ActionType, ChangedByUserID, ChangedDate, EntryType)
+                            VALUES 
+                            (@TableName, @RecordID, @FieldName, @OldValue,
+                            @NewValue, @ActionType, @ChangedByUserID, @ChangedDate, @EntryType)";
 
             SqlParameter[] p = {
         new SqlParameter("@TableName",       log.TableName),
@@ -321,10 +321,10 @@ namespace CarTestDataAccessLayer
         public static DataTable GetAllUsersForFilter()
         {
             string query = @"
-        SELECT -1 AS UserID, 'الكل' AS UserName
-        UNION ALL
-        SELECT UserID, UserName FROM Users
-        ORDER BY UserID";
+                            SELECT -1 AS UserID, 'الكل' AS UserName
+                            UNION ALL
+                            SELECT UserID, UserName FROM Users
+                            ORDER BY UserID";
 
             return _ExecuteDataTable(query, "GetAllUsersForFilter");
         }
@@ -332,9 +332,9 @@ namespace CarTestDataAccessLayer
         public static void CreateBackup(string backupFilePath)
         {
             string query = $@"
-        BACKUP DATABASE DBCar_Rating_Testing01
-        TO DISK = '{backupFilePath}'
-        WITH INIT;";
+                              BACKUP DATABASE DBCar_Rating_Testing01
+                              TO DISK = '{backupFilePath}'
+                              WITH INIT;";
 
             using (SqlConnection con = new SqlConnection(
                 clsDataAccessLayerSettings.connectionString))

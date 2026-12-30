@@ -2,7 +2,7 @@
 using SharedObj;
 using System;
 using System.Data;
-
+using System.Security.Cryptography;
 namespace CarTestLogicalLayer
 {
     public class clsUsers
@@ -44,7 +44,7 @@ namespace CarTestLogicalLayer
             {
                 UserID = this.UserID,
                 UserName = this.UserName,
-                Password = this.Password,
+                Password = clsPasswordHelper.HashPassword(this.Password),
                 IsAdmin = this.IsAdmin,
                 IsActive = this.IsActive
             };
@@ -77,11 +77,13 @@ namespace CarTestLogicalLayer
 
         // ===== Static Methods =====
 
-        public static clsUsers GetUserInfoByUserNameAndPassword(string userName,
-                                                                 string password)
+        public static clsUsers GetUserInfoByUserNameAndPassword(string userName,string password)
         {
-            clsSharedclsUsers dto = clsTestData
-                .GetUserInfoByUserNameAndPassword(userName, password);
+            string hashPassword = clsPasswordHelper.HashPassword(password);
+
+            clsSharedclsUsers dto =
+                clsTestData.GetUserInfoByUserNameAndPassword(
+                    userName, hashPassword);
 
             return dto == null ? null : new clsUsers(dto);
         }
@@ -124,6 +126,7 @@ namespace CarTestLogicalLayer
                     if (newID > 0)
                     {
                         UserID = newID;
+                        Password = "";
                         _Mode = enMode.Update;
                         return true;
                     }
@@ -150,12 +153,15 @@ namespace CarTestLogicalLayer
                 return false;
             }
 
-            if (clsTestData.ChangePassword(UserID, newPassword))
+            string hashPassword = clsPasswordHelper.HashPassword(newPassword);
+
+            if (clsTestData.ChangePassword(UserID, hashPassword))
             {
-                Password = newPassword;
+                Password = "";
                 return true;
             }
 
+            ErrorMessage = "فشل تغيير كلمة المرور";
             return false;
         }
 
