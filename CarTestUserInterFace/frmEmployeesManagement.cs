@@ -9,10 +9,12 @@ namespace CarTestUI
     public partial class frmEmployeesManagement : Form
     {
         private clsEmployee _Employee = new clsEmployee();
+        clsUsers CurrentUser;
 
-        public frmEmployeesManagement()
+        public frmEmployeesManagement(clsUsers CurrentUser)
         {
             InitializeComponent();
+            this.CurrentUser = CurrentUser;
         }
 
         private void frmEmployeesManagement_Load(object sender, EventArgs e)
@@ -136,6 +138,7 @@ namespace CarTestUI
             _Employee.NationalID = txtNationalID.Text.Trim();
             _Employee.PhoneNumber = txtPhoneNumber.Text.Trim();
             _Employee.HireDate = dtpHireDate.Value;
+            _Employee.CreatedByUserID = CurrentUser.UserID;
 
             if (decimal.TryParse(txtSalary.Text.Trim(), out decimal salary))
                 _Employee.Salary = salary;

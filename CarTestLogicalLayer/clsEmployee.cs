@@ -15,6 +15,7 @@ namespace CarTestLogicalLayer
         public DateTime HireDate { get; set; }
         public DateTime? TerminationDate { get; set; }
         public bool IsActive { get; set; }
+        public int CreatedByUserID { get; set; }
 
         public string ErrorMessage { get; private set; } = "";
 
@@ -62,7 +63,8 @@ namespace CarTestLogicalLayer
                 Salary = this.Salary,
                 HireDate = this.HireDate,
                 TerminationDate = this.TerminationDate,
-                IsActive = this.IsActive
+                IsActive = this.IsActive,
+                CreatedByUserID = this.CreatedByUserID
             };
         }
 

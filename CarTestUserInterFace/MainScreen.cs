@@ -200,7 +200,7 @@ namespace CarTestUserInterFace
                 return;
             }
 
-            frmEmployeesManagement employeesForm = new frmEmployeesManagement();
+            frmEmployeesManagement employeesForm = new frmEmployeesManagement(CurrentUser);
             employeesForm.Show();
         }
 

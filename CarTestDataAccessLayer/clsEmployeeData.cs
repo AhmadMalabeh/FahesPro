@@ -78,10 +78,10 @@ namespace CarTestDataAccessLayer
         {
             string query = @"INSERT INTO Employees 
                                 (FullName, NationalID, PhoneNumber, 
-                                 Salary, HireDate, IsActive)
+                                 Salary, HireDate, IsActive, CeatedByUserID)
                              VALUES 
                                 (@FullName, @NationalID, @PhoneNumber,
-                                 @Salary, @HireDate, 1);
+                                 @Salary, @HireDate, 1, @CeatedByUserID);
                              SELECT SCOPE_IDENTITY();";
 
             SqlParameter[] p = {
@@ -89,7 +89,8 @@ namespace CarTestDataAccessLayer
                 new SqlParameter("@NationalID",  dto.NationalID),
                 new SqlParameter("@PhoneNumber", (object)dto.PhoneNumber ?? DBNull.Value),
                 new SqlParameter("@Salary",      dto.Salary),
-                new SqlParameter("@HireDate",    dto.HireDate)
+                new SqlParameter("@HireDate",    dto.HireDate),
+                new SqlParameter("@CeatedByUserID", dto.CreatedByUserID)
             };
 
             return _ExecuteScalar(query, "AddEmployee", p);
@@ -102,7 +103,8 @@ namespace CarTestDataAccessLayer
                                  NationalID  = @NationalID,
                                  PhoneNumber = @PhoneNumber,
                                  Salary      = @Salary,
-                                 HireDate    = @HireDate
+                                 HireDate    = @HireDate,
+                                 CeatedByUserID = @CeatedByUserID
                              WHERE EmployeeID = @EmployeeID";
 
             SqlParameter[] p = {
@@ -111,7 +113,8 @@ namespace CarTestDataAccessLayer
                 new SqlParameter("@NationalID",  dto.NationalID),
                 new SqlParameter("@PhoneNumber", (object)dto.PhoneNumber ?? DBNull.Value),
                 new SqlParameter("@Salary",      dto.Salary),
-                new SqlParameter("@HireDate",    dto.HireDate)
+                new SqlParameter("@HireDate",    dto.HireDate),
+                new SqlParameter("@CeatedByUserID", dto.CreatedByUserID)
             };
 
             return _ExecuteNonQuery(query, "UpdateEmployee", p);

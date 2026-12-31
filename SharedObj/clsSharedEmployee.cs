@@ -16,5 +16,6 @@ namespace SharedObj
         public DateTime HireDate { get; set; }
         public DateTime? TerminationDate { get; set; }
         public bool IsActive { get; set; }
+        public int CreatedByUserID { get; set; }
     }
 }
