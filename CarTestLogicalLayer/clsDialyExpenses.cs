@@ -60,7 +60,7 @@ namespace CarTestLogicalLayer
         // وظيفة التحديث الخاصة (Private)
         private bool _UpdateExpense()
         {
-            return clsTestData.UpdateExpense(this.ExpenseID, this.CategoryID, this.Amount, this.Description, this.ExpenseDate, this.CreatedByUserName, this.CreatedByUserID);
+            return clsTestData.UpdateExpense(this.ExpenseID, this.CategoryID, this.Amount, this.Description);
         }
 
         // وظيفة الحفظ العامة (Public)

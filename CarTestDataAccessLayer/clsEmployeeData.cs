@@ -103,8 +103,7 @@ namespace CarTestDataAccessLayer
                                  NationalID  = @NationalID,
                                  PhoneNumber = @PhoneNumber,
                                  Salary      = @Salary,
-                                 HireDate    = @HireDate,
-                                 CeatedByUserID = @CeatedByUserID
+                                 HireDate    = @HireDate
                              WHERE EmployeeID = @EmployeeID";
 
             SqlParameter[] p = {
@@ -113,8 +112,7 @@ namespace CarTestDataAccessLayer
                 new SqlParameter("@NationalID",  dto.NationalID),
                 new SqlParameter("@PhoneNumber", (object)dto.PhoneNumber ?? DBNull.Value),
                 new SqlParameter("@Salary",      dto.Salary),
-                new SqlParameter("@HireDate",    dto.HireDate),
-                new SqlParameter("@CeatedByUserID", dto.CreatedByUserID)
+                new SqlParameter("@HireDate",    dto.HireDate)
             };
 
             return _ExecuteNonQuery(query, "UpdateEmployee", p);

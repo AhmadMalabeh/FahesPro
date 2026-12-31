@@ -625,16 +625,13 @@ namespace CarTestDataAccessLayer
             return _ExecuteScalar(Query, "AddNewExpense", p);
         }
 
-        public static bool UpdateExpense(int ExpenseID, int CategoryID, decimal Amount, string Description, DateTime ExpenseDate, string CreatedByUserName, int CreatedByUserID)
+        public static bool UpdateExpense(int ExpenseID, int CategoryID, decimal Amount, string Description)
         {
-            // استعلام التعديل لجدول المصاريف اليومية
+            // استعلام التعديل لجدول المصاريف اليومية (تاريخ المصروف ومن أنشأه لا يتغيران عند التعديل)
             string Query = @"UPDATE DailyExpenses
                      SET CategoryID = @CategoryID,
                          Amount = @Amount,
-                         Description = @Description,
-                         ExpenseDate = @ExpenseDate,
-                         CreatedBy = @CreatedBy,
-                         UserID = @UserID
+                         Description = @Description
                      WHERE ExpenseID = @ExpenseID;";
 
             // تعريف الباراميترز بنفس نمط مشروعك
@@ -642,10 +639,7 @@ namespace CarTestDataAccessLayer
              new SqlParameter("@ExpenseID", ExpenseID),
              new SqlParameter("@CategoryID", CategoryID),
              new SqlParameter("@Amount", Amount),
-             new SqlParameter("@Description", (object)Description ?? DBNull.Value),
-             new SqlParameter("@ExpenseDate", ExpenseDate),
-            new SqlParameter("@CreatedBy", CreatedByUserName),
-            new SqlParameter("@UserID", CreatedByUserID)
+             new SqlParameter("@Description", (object)Description ?? DBNull.Value)
             };
 
             // استدعاء دالة التنفيذ الموحدة الموجودة في مشروعك

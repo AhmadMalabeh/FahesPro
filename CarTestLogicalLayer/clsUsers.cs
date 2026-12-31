@@ -44,7 +44,8 @@ namespace CarTestLogicalLayer
             {
                 UserID = this.UserID,
                 UserName = this.UserName,
-                Password = clsPasswordHelper.HashPassword(this.Password),
+                // كلمة المرور تُحفظ عند الإضافة فقط، وتغييرها لاحقاً يتم عبر ChangePassword
+                Password = _Mode == enMode.AddNew ? clsPasswordHelper.HashPassword(this.Password) : null,
                 IsAdmin = this.IsAdmin,
                 IsActive = this.IsActive
             };
